@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Classifier</title>
+</head>
+<body>
+    <h1>Fruit Classification (Decision Tree)</h1>
+    
+    <form method="POST">
+        <label>Sweetness (0-10):</label>
+        <input type="number" name="sweetness" min="0" max="10" step="any" required><br><br>
+        
+        <label>Sourness (0-10):</label>
+        <input type="number" name="sourness" min="0" max="10" step="any" required><br><br>
+        
+        <label>Weight in grams (50-300):</label>
+        <input type="number" name="weight_g" min="50" max="300" step="any" required><br><br>
+        
+        <button type="submit">Predict</button>
+    </form>
+
+    <hr>
+
+    <!-- Display Error if any -->
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <!-- Display Results if prediction is successful -->
+    {% if result %}
+        <h2>Prediction: {{ result }}</h2>
+        <h3>Details:</h3>
+        <ul>
+            <li>Sweetness: {{ inputs.sweetness }}</li>
+            <li>Sourness: {{ inputs.sourness }}</li>
+            <li>Weight: {{ inputs.weight_g }} g</li>
+        </ul>
+        <p><strong>Model Test Accuracy: {{ accuracy }}</strong></p>
+    {% endif %}
+</body>
+</html>
